@@ -1,6 +1,6 @@
 "use client";
 import { DoorClosed, DoorOpen, Plus } from "lucide-react";
-import React, { useState } from "react";
+import React from "react";
 
 const history = [
   { id: 1, title: "Chat with AI about React" },
@@ -8,12 +8,12 @@ const history = [
   { id: 3, title: "Ask about JavaScript best practices" },
 ];
 
-const Sidebar = () => {
-  const [open, setopen] = useState(true);
+interface SidebarProps {
+  open: boolean;
+  toggle: () => void;
+}
 
-  const toggle = () => {
-    setopen(!open);
-  };
+const Sidebar = ({ open, toggle }: SidebarProps) => {
   return (
     <div
       className={`${open ? "w-64" : "w-14"} max-h-ful flex flex-col p-2 rounded-sm glass`}

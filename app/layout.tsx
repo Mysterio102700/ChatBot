@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Sidebar from "@/components/sidebar/page";
-import localFont from 'next/font/local'
+import localFont from "next/font/local";
+import TogglePage from "@/components/toggle/page";
 
 const valorantFont = localFont({
-  src: '../assets/fonts/Valorant Font.ttf',
-  style: 'normal',
-  weight: '400'
-})
+  src: "../assets/fonts/Valorant Font.ttf",
+  style: "normal",
+  weight: "400",
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -20,13 +20,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${valorantFont} h-full antialiased`}
-    >
+    <html lang="en" className={`${valorantFont.className} h-full antialiased`}>
       <body className="h-full flex flex-row p-4 gap-3">
-        <Sidebar />
-        <div className="flex-1 overflow-hidden">{children}</div>
+        <TogglePage>{children}</TogglePage>
       </body>
     </html>
   );
